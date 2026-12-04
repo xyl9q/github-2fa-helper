@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>设置 · GitHub 2FA Helper</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="options-body">
+    <main class="card options-card">
+      <header class="brand">
+        <div class="mark" aria-hidden="true">2F</div>
+        <div>
+          <h1>设置 GitHub 2FA</h1>
+          <p>密钥会先加密，再保存到浏览器本地</p>
+        </div>
+      </header>
+
+      <div id="existing" class="notice" hidden>
+        已保存一个账户。再次保存会替换原账户。
+      </div>
+
+      <form id="setup-form">
+        <label for="secret">TOTP 设置密钥或 otpauth 链接</label>
+        <textarea id="secret" rows="3" spellcheck="false" required placeholder="例如：JBSWY3DPEHPK3PXP"></textarea>
+        <p class="hint">在 GitHub 显示二维码的设置页面，选择“setup key/设置密钥”后复制。不要使用当前的 6 位验证码。</p>
+
+        <label for="label">账户标签</label>
+        <input id="label" type="text" maxlength="80" placeholder="例如：GitHub · alice" />
+
+        <label for="new-password">新主密码（至少 8 位）</label>
+        <input id="new-password" type="password" minlength="8" autocomplete="new-password" required />
+
+        <label for="confirm-password">确认主密码</label>
+        <input id="confirm-password" type="password" minlength="8" autocomplete="new-password" required />
+
+        <button id="save" type="submit" class="primary">加密并保存</button>
+      </form>
+
+      <p id="result" class="status result" aria-live="polite"></p>
+      <p id="options-error" class="error" role="alert"></p>
+
+      <section class="security-note">
+        <h2>重要提醒</h2>
+        <ul>
+          <li>主密码无法找回；忘记后需要在 GitHub 重新配置验证器。</li>
+          <li>请另外安全保存 GitHub 恢复码，不要只依赖这个扩展。</li>
+          <li>扩展不会上传密钥，也不会自动提交登录表单。</li>
+        </ul>
+      </section>
+    </main>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>
