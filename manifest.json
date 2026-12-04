@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "GitHub 2FA Helper",
+  "version": "1.0.0",
+  "description": "在本地生成并填入 GitHub TOTP 验证码。",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "clipboardWrite"
+  ],
+  "action": {
+    "default_title": "GitHub 2FA Helper",
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html"
+}
