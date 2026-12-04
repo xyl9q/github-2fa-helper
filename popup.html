@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GitHub 2FA Helper</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="popup-body">
+    <main class="card popup-card">
+      <header class="brand">
+        <div class="mark" aria-hidden="true">2F</div>
+        <div>
+          <h1>GitHub 2FA</h1>
+          <p>验证码只在本机生成</p>
+        </div>
+      </header>
+
+      <section id="setup-view" class="view" hidden>
+        <p class="notice">还没有保存 TOTP 密钥。</p>
+        <button id="open-setup" class="primary">开始设置</button>
+      </section>
+
+      <section id="locked-view" class="view" hidden>
+        <label for="password">主密码</label>
+        <div class="input-row">
+          <input id="password" type="password" autocomplete="current-password" autofocus />
+          <button id="unlock" class="primary compact">解锁</button>
+        </div>
+      </section>
+
+      <section id="code-view" class="view" hidden>
+        <p id="account-label" class="account"></p>
+        <button id="copy-code" class="code" title="点击复制验证码" aria-label="复制验证码">
+          <span id="code">------</span>
+        </button>
+        <div class="timer-row">
+          <div class="timer-track"><div id="timer-bar" class="timer-bar"></div></div>
+          <span id="seconds">-- 秒</span>
+        </div>
+        <p id="copy-status" class="status" aria-live="polite"></p>
+        <button id="fill-code" class="primary">填入当前 GitHub 页面</button>
+        <div class="actions">
+          <button id="lock" class="link-button">锁定</button>
+          <button id="settings" class="link-button">设置</button>
+        </div>
+      </section>
+
+      <p id="error" class="error" role="alert"></p>
+    </main>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
